@@ -1,0 +1,14 @@
+# dsh-desktop-sidebar-rail bundle patch
+#
+# `dsh.bundle.patch` layer of the package: installing it through the official CLI
+#
+#   dsh plugin --profile web add <tarball>
+#
+# appends this single `insert` (one plugin row) to the bundle stack, exactly like
+# a manual cordis.patch.yml mount line. No profile file edits.
+#
+# The row mounts the HOST half; the client half (`./client`) is picked up by the
+# client-modules compose, which keys on the package name.
+- insert:
+    - id: desktop-sidebar-rail
+      name: '@nanoai-dev/dsh-desktop-sidebar-rail'

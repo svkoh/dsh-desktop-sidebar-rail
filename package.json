@@ -1,0 +1,39 @@
+{
+  "name": "@nanoai-dev/dsh-desktop-sidebar-rail",
+  "version": "0.2.6",
+  "description": "Switch DSH sidebar panels from a compact vertical icon rail integrated into the panel's right edge.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "README.zh-CN.md", "docs/", "LICENSE", "PROVENANCE.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-locale"]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.1-alpha.3 || 0.3.0-rc.1 || 0.3.0-rc.2"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": { "optional": true }
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": { "type": "git", "url": "https://github.com/svkoh/dsh-desktop-sidebar-rail.git" },
+  "publishConfig": { "access": "public" },
+  "license": "MIT",
+  "keywords": ["dsh", "dsh-plugin", "sidebar", "rail", "activity-bar"]
+}
